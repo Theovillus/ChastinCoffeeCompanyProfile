@@ -20,10 +20,10 @@ export default function LocationPage({ onNavigate }) {
               Kunjungi Ruang Seduh Kami
             </span>
             <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-rimba-800">
-              Roastery & Flagship Coffee Bar
+              Kantor & Ruang Sangrai Kopi
             </h1>
             <p className="text-sm sm:text-base text-rimba-800/80 leading-relaxed">
-              Nikmati sesi <em>public cupping</em> setiap Jumat sore atau cicipi langsung koleksi musiman kami yang diseduh oleh barista bersertifikat.
+              Pusat pengolahan dan penyangraian biji kopi segar chastin Coffee. Melayani pengambilan pesanan langsung (pick-up) serta konsultasi kebutuhan kemitraan B2B dengan janji temu.
             </p>
 
             <div className="space-y-4 pt-2">
@@ -78,7 +78,7 @@ export default function LocationPage({ onNavigate }) {
                 </div>
                 <div>
                   <p className="font-editorial font-bold text-lg text-rimba-800">
-                    {COMPANY_INFO.name} Roastery
+                    {COMPANY_INFO.name}
                   </p>
                   <p className="text-xs text-rimba-700 mt-0.5">{COMPANY_INFO.shortAddress}</p>
                 </div>

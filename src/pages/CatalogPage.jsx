@@ -4,7 +4,7 @@ import { PRODUCTS } from '../data/companyData';
 
 export default function CatalogPage({ onNavigate, onOpenOrder }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const categories = ['all', 'Single Origin', 'House Blend', 'Signature Drink'];
+  const categories = ['all', 'Single Origin', 'House Blend', ];
 
   const filteredProducts =
     selectedCategory === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === selectedCategory);
@@ -83,8 +83,6 @@ export default function CatalogPage({ onNavigate, onOpenOrder }) {
 
               <div className="px-6 pb-6 pt-3 border-t border-rimba-800/10 flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] text-rimba-600">Harga</p>
-                  <p className="font-bold text-lg text-rimba-800">{product.price}</p>
                 </div>
                 <button
                   onClick={() => onOpenOrder(product.name, `${product.price} / ${product.weight}`)}

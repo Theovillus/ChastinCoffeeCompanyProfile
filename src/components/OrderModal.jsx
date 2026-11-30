@@ -2,22 +2,53 @@ import React, { useState, useEffect } from 'react';
 import { X, ArrowRight, Check } from 'lucide-react';
 import { COMPANY_INFO } from '../data/companyData';
 
+// Daftar pilihan jenis & ukuran (value unik, ikut terkirim ke WhatsApp)
+const VARIANT_OPTIONS = [
+  { value: 'Biji Utuh (Whole Bean) 225 gr', label: 'Biji Utuh (Whole Bean) 225 gr' },
+  { value: 'Biji Utuh (Whole Bean) 500 gr', label: 'Biji Utuh (Whole Bean) 500 gr' },
+  { value: 'Biji Utuh (Whole Bean) 1 Kg', label: 'Biji Utuh (Whole Bean) 1 Kg' },
+  { value: 'Biji Utuh (Whole Bean) 5 Kg', label: 'Biji Utuh (Whole Bean) 5 Kg' },
+  { value: 'Bubuk 225 gr', label: 'Bubuk 225 gr' },
+  { value: 'Bubuk 500 gr', label: 'Bubuk 500 gr' },
+  { value: 'Bubuk 1 Kg', label: 'Bubuk 1 Kg' },
+  { value: 'Bubuk 5 Kg', label: 'Bubuk 5 Kg' },
+];
+
+const DEFAULT_VARIANT = VARIANT_OPTIONS[0].value;
+
+// Membuat label harga yang aman: tidak pernah menampilkan "undefined"
+function getPriceText(orderData) {
+  const { priceLabel, price, unit } = orderData;
+
+  if (priceLabel && !String(priceLabel).includes('undefined')) {
+    return priceLabel;
+  }
+  if (price && unit) return `${price} / ${unit}`;
+  if (price) return String(price);
+  return null;
+}
+
 export default function OrderModal({ orderData, onClose, onShowToast }) {
-  const [grind, setGrind] = useState('Biji Utuh (Whole Bean)');
+  const [variant, setVariant] = useState(DEFAULT_VARIANT);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
     setQty(1);
-    setGrind('Biji Utuh (Whole Bean)');
+    setVariant(DEFAULT_VARIANT);
   }, [orderData]);
 
   if (!orderData) return null;
 
+  const priceText = getPriceText(orderData);
+
   const handleConfirm = () => {
-    const message = `Halo Chastin Coffee, saya ingin memesan:\n- Produk: ${orderData.name}\n- Gilingan: ${grind}\n- Jumlah: ${qty} kemasan\nMohon info ongkos kirimnya. Terima kasih!`;
+    const message = `Halo Chastin Coffee, saya ingin memesan:\n- Produk: ${orderData.name}\n- Jenis & Ukuran: ${variant}\n- Jumlah: ${qty} kemasan\nMohon info ongkos kirimnya. Terima kasih!`;
     const waUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
     onClose();
-    onShowToast('Mengarahkan ke WhatsApp...', 'Pesanan Anda telah disiapkan untuk dikirim ke tim Chastin Coffee.');
+    onShowToast(
+      'Mengarahkan ke WhatsApp...',
+      'Pesanan Anda telah disiapkan untuk dikirim ke tim Chastin Coffee.'
+    );
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -32,24 +63,32 @@ export default function OrderModal({ orderData, onClose, onShowToast }) {
           <X className="w-5 h-5" />
         </button>
 
-        <span className="text-xs uppercase tracking-widest font-bold text-rimba-700">Pemesanan Cepat</span>
-        <h3 className="font-editorial text-2xl font-bold text-rimba-800 mt-1">{orderData.name}</h3>
-        <p className="text-sm font-semibold text-terracotta mt-0.5">{orderData.priceLabel}</p>
+        <span className="text-xs uppercase tracking-widest font-bold text-rimba-700">
+          Pemesanan Cepat
+        </span>
+        <h3 className="font-editorial text-2xl font-bold text-rimba-800 mt-1">
+          {orderData.name}
+        </h3>
+
+        {priceText && (
+          <p className="text-sm font-semibold text-terracotta mt-0.5">{priceText}</p>
+        )}
 
         <div className="space-y-4 mt-5">
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-rimba-800 mb-1.5">
-              Pilih Bentuk Gilingan
+              Pilih Jenis &amp; Ukuran
             </label>
             <select
-              value={grind}
-              onChange={(e) => setGrind(e.target.value)}
+              value={variant}
+              onChange={(e) => setVariant(e.target.value)}
               className="w-full px-4 py-3 rounded-xl bg-cream-50 border border-rimba-800/20 text-sm focus:outline-none"
             >
-              <option value="Biji Utuh (Whole Bean)">Biji Utuh (Whole Bean)</option>
-              <option value="Giling Kasar (French Press / Cold Brew)">Giling Kasar (French Press / Cold Brew)</option>
-              <option value="Giling Medium (V60 / Pour Over)">Giling Medium (V60 / Pour Over)</option>
-              <option value="Giling Halus (Espresso / Tubruk)">Giling Halus (Espresso / Tubruk)</option>
+              {VARIANT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -85,17 +124,18 @@ export default function OrderModal({ orderData, onClose, onShowToast }) {
               <span>Lanjut Pesan via WhatsApp</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+
             <a
-  href={COMPANY_INFO.shopeeUrl}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="w-full mt-3 py-3.5 px-6 rounded-xl bg-[#EE4D2D] hover:bg-[#d73d1f] text-white font-semibold flex items-center justify-center gap-2 transition-colors"
->
-  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-    <path d="M12 2a4 4 0 0 0-4 4v1H5.5a1 1 0 0 0-.99.86l-1.5 11A2 2 0 0 0 5 21h14a2 2 0 0 0 1.99-2.14l-1.5-11A1 1 0 0 0 18.5 7H16V6a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v1h-4V6zm2 5c2.21 0 4 1.34 4 3 0 1.25-.98 2.3-2.42 2.75l-.58-1.91c.64-.2 1-.53 1-.84 0-.55-.9-1-2-1s-2 .45-2 1c0 .31.36.64 1 .84l-.58 1.91C8.98 16.3 8 15.25 8 14c0-1.66 1.79-3 4-3z" />
-  </svg>
-  <span>Beli via Shopee Official</span>
-</a>
+              href={COMPANY_INFO.shopeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full mt-3 py-3.5 px-6 rounded-xl bg-[#EE4D2D] hover:bg-[#d73d1f] text-white font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2a4 4 0 0 0-4 4v1H5.5a1 1 0 0 0-.99.86l-1.5 11A2 2 0 0 0 5 21h14a2 2 0 0 0 1.99-2.14l-1.5-11A1 1 0 0 0 18.5 7H16V6a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v1h-4V6zm2 5c2.21 0 4 1.34 4 3 0 1.25-.98 2.3-2.42 2.75l-.58-1.91c.64-.2 1-.53 1-.84 0-.55-.9-1-2-1s-2 .45-2 1c0 .31.36.64 1 .84l-.58 1.91C8.98 16.3 8 15.25 8 14c0-1.66 1.79-3 4-3z" />
+              </svg>
+              <span>Beli via Shopee Official</span>
+            </a>
           </div>
         </div>
       </div>

@@ -33,8 +33,8 @@ export default function AboutPage({ onNavigate }) {
               <div className="rounded-2xl bg-rimba-800 text-cream-100 p-5 flex flex-col justify-between">
                 <span className="text-xs uppercase tracking-widest text-gold font-semibold">Jejak Origin</span>
                 <div>
-                  <p className="font-editorial text-lg font-semibold leading-snug">Aceh Gayo • Toraja • Flores Bajawa</p>
-                  <p className="text-xs text-cream-200/75 mt-2">Ketinggian 1.300 – 1.750 mdpl</p>
+                  <p className="font-editorial text-lg font-semibold leading-snug">• Bengkulu •</p>
+                  <p className="text-xs text-cream-200/75 mt-2">Kebun Kopi di tanah Bengkulu</p>
                 </div>
               </div>
             </div>
@@ -43,14 +43,13 @@ export default function AboutPage({ onNavigate }) {
           <div className="lg:col-span-7 space-y-6">
             <span className="text-xs uppercase tracking-[0.2em] font-bold text-rimba-700">Kisah & Filosofi Kami</span>
             <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-rimba-800 leading-tight">
-              Dari Hutan Pegunungan ke Cangkir Anda, Tanpa Jalan Pintas.
+              Dari biji pilihan, kami kemas dengan rasa yang istimewa.
             </h1>
             <p className="text-rimba-800/80 text-base leading-relaxed">
-              Berdiri sejak 2024, <strong>Chastin Coffee</strong> lahir dari keyakinan bahwa kopi nikmat berawal dari kesejahteraan petani dan kelestarian hutan lindung. Kami bekerja berdampingan dengan kelompok tani di{' '}
-              <strong>Aceh Gayo, Tana Toraja, dan Flores Bajawa</strong> untuk menerapkan panen petik merah dan pengolahan pascapanen yang terukur.
+              Berdiri sejak 2024, <strong>Chastin Coffee</strong> percaya kalau kopi yang nikmat berakar dari alam yang lestari. Biji kopi yang kami pakai sepenuhnya berasal dari tanah Bengkulu, dipilih lewat petik merah dan diolah secara terukur setelah panen.{' '}
             </p>
             <p className="text-rimba-800/80 text-base leading-relaxed">
-              Di ruang sangrai kami, setiap <em>batch</em> dipantau kurva suhunya secara digital untuk mengeluarkan karakter rasa alami—mulai dari aroma floral yang lembut hingga manis cokelat yang pekat.
+              Di ruang sangrai kami, setiap biji kopi dipantau kurva suhunya dengan teliti untuk mengeluarkan karakter rasa alami—mulai dari aroma floral yang lembut hingga manis cokelat yang pekat.
             </p>
           </div>
         </div>
@@ -63,18 +62,18 @@ export default function AboutPage({ onNavigate }) {
             {[
               {
                 num: '01',
-                title: 'Perdagangan Adil (Direct Trade)',
-                desc: 'Membeli hasil panen 20–35% di atas harga pasar komoditas untuk mendorong kualitas petik merah yang berkelanjutan.',
+                title: 'Seleksi Ketat (Quality Control)',
+                desc: 'Penyortiran biji hijau (green beans) sebelum dan sesudah proses sangrai untuk memastikan setiap kemasan bebas dari biji cacat (defect).',
               },
               {
                 num: '02',
-                title: 'Agroforestri Naungan Hutan',
-                desc: 'Mendukung budidaya kopi di bawah tegakan pohon pelindung demi menjaga kesuburan tanah dan ekosistem burung pegunungan.',
+                title: 'Karakter Rasa Terjaga',
+                desc: 'Menggunakan profil sangrai yang presisi untuk mengeluarkan keseimbangan rasa manis alami, tingkat keasaman, dan body khas tiap origin.',
               },
               {
                 num: '03',
-                title: 'Presisi & Transparansi Data',
-                desc: 'Setiap kemasan mencantumkan nama kelompok tani, ketinggian tanam, varietas, proses pascapanen, dan tanggal sangrai.',
+                title: 'Kemasan Kedap Udara (One-Way Valve)',
+                desc: 'Dikemas menggunakan pouch khusus dengan katup udara satu arah untuk menjaga kesegaran aroma biji kopi lebih lama setelah disangrai.',
               },
             ].map((pillar) => (
               <div key={pillar.num} className="bg-cream-50 p-7 rounded-3xl border border-rimba-800/10">

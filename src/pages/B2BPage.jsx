@@ -36,10 +36,10 @@ export default function B2BPage({ onNavigate, onShowToast }) {
               Program Kemitraan B2B
             </span>
             <h1 className="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold text-cream-100 leading-tight">
-              Mitra Suplai Kopi Andal untuk Bisnis Anda.
+              Mitra Suplai Kopi  untuk Bisnis Anda.
             </h1>
             <p className="text-cream-200/85 text-base leading-relaxed">
-              Kami membantu kedai kopi, hotel, restoran, hingga kantor mendapatkan pasokan biji kopi yang konsisten profil rasanya, disertai dukungan kalibrasi dan pelatihan barista.
+              Kami membantu kedai kopi, hotel, restoran, hingga kantor mendapatkan pasokan biji kopi yang konsisten profil rasanya.
             </p>
 
             <div className="space-y-4 pt-2">
@@ -51,13 +51,13 @@ export default function B2BPage({ onNavigate, onShowToast }) {
                 },
                 {
                   icon: Sliders,
-                  title: 'Custom Blend & Jasa Maklon Roasting',
+                  title: 'Custom Blend',
                   desc: 'Racik profil rasa eksklusif untuk merek Anda sendiri lengkap dengan opsi kemasan white-label.',
                 },
                 {
                   icon: CheckCircle2,
-                  title: 'Kalibrasi Espresso & Pelatihan Barista',
-                  desc: 'Pendampingan teknis untuk memastikan setiap ekstraksi di kedai mitra memenuhi standar kualitas.',
+                  title: 'Konsistensi Kualitas',
+                  desc: 'Kontrol ketat di setiap batch sangrai untuk menjaga stabilitas rasa, dilengkapi pengiriman sampel uji coba sebelum kerja sama rutin dimulai.',
                 },
               ].map((srv) => {
                 const Icon = srv.icon;

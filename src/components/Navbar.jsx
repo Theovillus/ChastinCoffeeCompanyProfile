@@ -65,7 +65,7 @@ export default function Navbar({ activePage, onNavigate, onOpenOrder }) {
           {/* Kanan: Tombol Pesan Cepat & Hamburger Menu Mobile */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
-              onClick={() => onOpenOrder('Chastin Coffee - Pemesanan Cepat', 'Mulai Rp 85.000')}
+              onClick={() => onOpenOrder('Chastin Coffee - Pemesanan Cepat',)}
               className="hidden sm:inline-flex items-center gap-2 bg-rimba-800 hover:bg-rimba-700 text-cream-100 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-gold" />

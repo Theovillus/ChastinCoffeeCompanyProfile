@@ -2,11 +2,11 @@ export const COMPANY_INFO = {
   name: 'Chastin Coffee',
   subName: 'Membangkitkan Semangat',
   fullName: 'Chastin Coffee',
-  whatsappNumber: '6281288994411',
-  whatsappDisplay: '+62 812-8899-4411',
-  email: 'halo@kopirimba.id',
-  address: 'Jl. Rimbawan Raya No. 42, Bintaro Sektor 7, Tangerang Selatan, Banten 15224',
-  shortAddress: 'Bintaro Sektor 7, Tangsel',
+  whatsappNumber: '6282182368116',
+  whatsappDisplay: '+62 821-8236-8116',
+  email: 'chastincoffe@gmail.com',
+  address: 'Bengkulu',
+  shortAddress: 'Bengkulu',
   hoursWeekday: 'Senin – Jumat: 07.30 – 22.00 WIB',
   hoursWeekend: 'Sabtu – Minggu: 07.00 – 23.00 WIB',
   mapsUrl: 'https://maps.google.com/?q=Bintaro+Sektor+7+Tangerang+Selatan',
@@ -27,36 +27,26 @@ export const MENU_PAGES = [
 export const PRODUCTS = [
   {
     id: 1,
-    name: 'Robusta',
+    name: 'Arabica',
     category: 'Single Origin',
-    process: 'Natural Anaerobic',
-    altitude: '1.650 mdpl',
-    notes: 'Wild Berry, Dark Cacao, Brown Sugar',
-    price: 'Rp 115.000',
-    weight: '200 gr',
-    image: 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=700&q=80',
+    process: 'Natural Process Petik Merah',
+    notes: 'Bolu, Banana',
+    image: 'robusta.png',
   },
   {
     id: 2,
     name: 'House Blend',
-    category: 'Single Origin',
-    process: 'Full Washed',
-    altitude: '1.700 mdpl',
-    notes: 'Mandarin Orange, Jasmine, Caramel',
-    price: 'Rp 108.000',
-    weight: '200 gr',
-    image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=700&q=80',
+    category: 'House Blend',
+    notes: 'Choco, Banana, Caramel',
+    image: 'houseblend.png',
   },
   {
     id: 3,
-    name: 'Full Arabica',
+    name: 'Robusta',
     category: 'Single Origin',
-    process: 'Yellow Honey',
-    altitude: '1.500 mdpl',
-    notes: 'Roasted Hazelnut, Milk Chocolate, Vanilla',
-    price: 'Rp 105.000',
-    weight: '200 gr',
-    image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=700&q=80',
+    process: 'G1 High Quality',
+    notes: 'Nutty, Caramel, Choco',
+    image: 'arabica.png',
   },
   
 ];
@@ -68,10 +58,10 @@ export const PROCESS_STEPS = [
     pillTitle: '01. Panen Ceri Merah',
     tag: 'Tahap Pertama • Selective Harvesting',
     title: 'Panen Petik Merah',
-    badge: 'Ketinggian 1.400 – 1.750 mdpl',
+    badge: 'Biji Kopi Asli Bengkulu',
     description:
-      'Petani mitra kami hanya memetik buah kopi (cherry) yang telah matang sempurna berwarna merah tua dengan kadar gula (Brix) optimal. Pemetikan selektif ini memastikan rasa manis alami dan bebas dari rasa sepat buah mentah.',
-    image: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80',
+      'Kami hanya memetik buah kopi (cherry) yang telah matang sempurna berwarna merah tua dengan kadar gula (Brix) optimal. Pemetikan selektif ini memastikan rasa manis alami dan bebas dari rasa sepat buah mentah.',
+    image: 'BijiKopiMentah.jpeg',
   },
   {
     step: 2,
@@ -82,7 +72,7 @@ export const PROCESS_STEPS = [
     badge: 'Washed • Honey • Anaerobic Natural',
     description:
       'Ceri kopi disortir melalui perambangan air, lalu diolah menggunakan metode Full Washed, Honey, maupun Natural Anaerobic dalam tangki tertutup selama 36–72 jam untuk membentuk kompleksitas aroma buah dan floral yang khas.',
-    image: 'https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=800&q=80',
+    image: 'washed.jpeg',
   },
   {
     step: 3,
@@ -93,7 +83,7 @@ export const PROCESS_STEPS = [
     badge: 'Kadar Air Ideal 11% – 12%',
     description:
       'Biji kopi dijemur di atas meja jaring berventilasi (African raised bed) selama 14–21 hari dan dibalik setiap dua jam. Sirkulasi udara merata mencegah jamur dan mengunci kadar air ideal di angka 11,5% sebelum tahap hulling dan sortasi tangan.',
-    image: 'https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=800&q=80',
+    image: 'jemur.jpeg',
   },
   {
     step: 4,
@@ -104,7 +94,7 @@ export const PROCESS_STEPS = [
     badge: 'Small-Batch Profiling',
     description:
       'Biji hijau (green beans) disangrai dalam small batch menggunakan mesin sangrai modern yang terhubung perangkat lunak pelacak kurva suhu. Setiap profil sangrai dirancang khusus untuk menonjolkan karamelisasi gula alami tanpa rasa gosong.',
-    image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+    image: 'roast.png',
   },
   {
     step: 5,
@@ -114,7 +104,7 @@ export const PROCESS_STEPS = [
     title: 'Uji Cita Rasa & Penyeduhan',
     badge: 'Quality Control & Cupping 85+',
     description:
-      'Setiap hasil sangrai melewati sesi cupping ketat oleh tim Q-Grader sebelum dikemas dalam kantong katup satu arah (one-way valve). Biji kopi siap diseduh dengan optimal di meja seduh Anda maupun di kedai kami.',
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+      'Setiap hasil sangrai melewati sesi cupping ketat oleh tim Q-Grader sebelum dikemas dalam kantong katup satu arah (one-way valve). Biji kopi siap diseduh dengan optimal.',
+    image: 'Kopi.jpg',
   },
 ];
