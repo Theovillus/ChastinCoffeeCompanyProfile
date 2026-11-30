@@ -4,12 +4,11 @@ export const COMPANY_INFO = {
   fullName: 'Chastin Coffee',
   whatsappNumber: '6282182368116',
   whatsappDisplay: '+62 821-8236-8116',
-  email: 'chastincoffe@gmail.com',
-  address: 'Bengkulu',
-  shortAddress: 'Bengkulu',
-  hoursWeekday: 'Senin – Jumat: 07.30 – 22.00 WIB',
-  hoursWeekend: 'Sabtu – Minggu: 07.00 – 23.00 WIB',
-  mapsUrl: 'https://maps.google.com/?q=Bintaro+Sektor+7+Tangerang+Selatan',
+  email: 'Chastincoffe@gmail.com',
+  address: 'Lingkar Barat, Bengkulu City, Bengkulu',
+  shortAddress: 'Lingkar Barat, Bengkulu City, Bengkulu',
+  hoursWeekday: 'Senin – Minggu: 07.00 – 22.00 WIB',
+  mapsUrl: 'https://maps.app.goo.gl/jRhGitfdDcABKpAc7',
   shopeeUrl: 'https://shopee.co.id/chastincoffee',     // Ganti dengan link toko Shopee Anda
   instagramHandle: '@chastin_coffee',                      // Ganti dengan username Instagram Anda
   instagramUrl: 'https://instagram.com/chastin_coffee',    // Ganti dengan link profil Instagram Anda
