@@ -30,7 +30,7 @@ export const PRODUCTS = [
     category: 'Single Origin',
     process: 'Natural Process Petik Merah',
     notes: 'Bolu, Banana',
-    image: 'robusta.png',
+    image: 'houseblend.png',
   },
   {
     id: 2,
@@ -45,7 +45,7 @@ export const PRODUCTS = [
     category: 'Single Origin',
     process: 'G1 High Quality',
     notes: 'Nutty, Caramel, Choco',
-    image: 'arabica.png',
+    image: 'robusta.png',
   },
   
 ];
